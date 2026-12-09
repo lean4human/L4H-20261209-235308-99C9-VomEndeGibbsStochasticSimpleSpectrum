@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235308-99C9-VomEndeGibbsStochasticSimpleSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every natural number $n$ and every strictly positive real vector $d=(d_i)_{i=1}^n$, prove that there exists a real $n\\times n$ Gibbs-stochastic matrix $P$ with only simple eigenvalues. More explicitly, require\n$$\nP_{ij}\\ge 0,\\qquad \\sum_{i=1}^n P_{ij}=1\\quad(1\\le j\\le n),\\qquad Pd=d,\n$$\nand require that the characteristic polynomial $\\det(zI_n-P)$ over $\\mathbb{C}$ have no repeated roots. Equivalently, each complex eigenvalue of $P$ has algebraic multiplicity one.",
+          "title": "Vom Ende’s question on simple-spectrum Gibbs-stochastic matrices for every positive Gibbs vector",
+          "value": "Lemma 2 of the paper reduces density of simple-spectrum elements in a convex class to existence of a single witness. For a fixed positive Gibbs vector, the Gibbs-stochastic matrices form a convex class, so this construction is the classical matrix step toward the thermal-operations extension proposed in the Outlook."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$ 及每个严格正的实向量 $d=(d_i)_{i=1}^n$，证明存在一个所有特征值均为单特征值的实 $n\\times n$ Gibbs 随机矩阵 $P$。具体要求\n$$\nP_{ij}\\ge 0,\\qquad \\sum_{i=1}^n P_{ij}=1\\quad(1\\le j\\le n),\\qquad Pd=d,\n$$\n且在 $\\mathbb{C}$ 上的特征多项式 $\\det(zI_n-P)$ 没有重根。等价地，$P$ 的每个复特征值的代数重数均为一。",
+          "title": "vom Ende 关于任意严格正 Gibbs 向量的单谱 Gibbs 随机矩阵构造问题",
+          "value": "原文引理 2 将凸类中单谱元素的稠密性化为单个见证的存在性。对固定的严格正 Gibbs 向量，Gibbs 随机矩阵构成凸类。因此这一构造是展望中提出的热操作推广所需的经典矩阵环节。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik vom Ende"
+        ],
+        "locator": "§5, Outlook, p. 11 (PDF p. 11), second paragraph and footnote 1, ending “We leave a general construction that is valid for all Gibbs states as an open problem.”",
+        "path": "README.md",
+        "prior_credit": "Frederik vom Ende explicitly left the general construction open in arXiv:2403.19643v3, §5, footnote 1. TrureTuring subsequently provides a complete Lean proof of the positive-vector matrix existence claim in D5.S3.Quantum.Matrix.GibbsStochasticSimpleSpectrum.result at fixed revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "955f3f66b37b26e6306393aefb9eb1c60efc4d04",
+        "sha256": "9176f37df6ea53ed4bf5e98124e0c0f46118d9ca268fde4e924d4bcbf2ce9c0b"
+      },
+      "state": "preparing",
+      "target_digest": "032dabbc4952077661905b0b8eccf3428722dc23ac91106ec655ec8b54d9d9ba"
+    }
+  }
 }
