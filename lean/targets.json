@@ -24,6 +24,30 @@
           "value": "原文引理 2 将凸类中单谱元素的稠密性化为单个见证的存在性。对固定的严格正 Gibbs 向量，Gibbs 随机矩阵构成凸类。因此这一构造是展望中提出的热操作推广所需的经典矩阵环节。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty matrix has characteristic polynomial one. The singleton dimension forces the matrix with entry one. Equal positive weights are permitted.",
+        "correspondence": {
+          "conclusion": "Every such weight vector admits a real square matrix satisfying both Gibbs-stochastic conditions whose complex characteristic polynomial has no repeated roots.",
+          "correspondence": "The finite index type represents the row, column and weight indices. The Lean conjunction imposes column stochasticity, fixation of the given vector and a complex root multiset with no duplicates.",
+          "definitions": "The real matrix has nonnegative entries, each column sums to one, and matrix-vector multiplication fixes the prescribed weights. A simple eigenvalue has algebraic multiplicity one.",
+          "hypotheses": "The dimension is finite and every component of the weight vector is strictly positive. In positive dimension normalization preserves the fixed-point equation.",
+          "reviewer": "site-review-36CsCJRYT0pAyeX158c2jraWpqk6QK-egBjEVTXrhjY",
+          "scope": "The proposition covers the classical matrix witness requested in the first footnote. The second lemma relates this witness to density in each fixed-weight class. The Outlook also poses independent channel and dynamics questions.",
+          "source_statement": "The second paragraph of the Outlook and its first footnote ask for a general construction of a simple-spectrum Gibbs-stochastic matrix valid for every Gibbs state."
+        },
+        "dependencies": "The frozen target imports Mathlib for column stochasticity, matrix-vector multiplication, complexification, characteristic polynomials and multiset roots.",
+        "domains": "The dimension is a natural number, the vector and matrix entries are real, and the eigenvalue multiplicities are counted over the complex field.",
+        "evidence": {
+          "audit_sha256": "224b0a97ddbfaad9a30d3bf17dd2655616f973f9aef8e3712a694dea1181073e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1fdfa1e46245c71015432f9f9d3602608582be142b415429d3fc8cc37b17ba0"
+        },
+        "nonvacuity": "The vector of ones satisfies the positivity premise in each positive dimension. The empty instance has a unique vector and matrix.",
+        "preparer": "site-publication-955f3f66b37b26e6306393aefb9eb1c60efc4d04",
+        "reviewer": "site-review-36CsCJRYT0pAyeX158c2jraWpqk6QK-egBjEVTXrhjY",
+        "source_sha256": "9176f37df6ea53ed4bf5e98124e0c0f46118d9ca268fde4e924d4bcbf2ce9c0b",
+        "target_digest": "032dabbc4952077661905b0b8eccf3428722dc23ac91106ec655ec8b54d9d9ba"
+      },
       "source": {
         "authors": [
           "Frederik vom Ende"
@@ -34,7 +58,7 @@
         "revision": "955f3f66b37b26e6306393aefb9eb1c60efc4d04",
         "sha256": "9176f37df6ea53ed4bf5e98124e0c0f46118d9ca268fde4e924d4bcbf2ce9c0b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "032dabbc4952077661905b0b8eccf3428722dc23ac91106ec655ec8b54d9d9ba"
     }
   }
