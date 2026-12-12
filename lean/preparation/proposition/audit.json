@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero dimension has no coordinates. Equal weights and weights with total different from one are allowed in positive dimension.",
+      "clause": "positive-weights",
+      "conclusion": "For every such weight vector there exists a matrix witness in its own dimension.",
+      "definitions": "The vector is a real-valued function on the entire finite index set. Strict positivity is imposed at every index.",
+      "dependencies": "Mathlib supplies the natural numbers, the finite index type and the ordered real numbers.",
+      "hypotheses": "Strictly positive weights in positive dimension have a positive sum. Dividing by that sum preserves the matrix fixed-point equation.",
+      "nonvacuity": "A vector whose components are all one meets the premise in every positive dimension.",
+      "quantifiers": "The claim quantifies every natural dimension and every real vector indexed by that dimension before the positivity implication.",
+      "scope_and_credit": "The Outlook footnote asks for a construction valid for every Gibbs state. The real positive weight formulation uses invariance under positive normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The column conditions are vacuous in dimension zero. In dimension one the only column sum forces the entry to be one.",
+      "clause": "column-stochasticity",
+      "conclusion": "The real matrix belongs to the column-stochastic class in that dimension and must also meet the other two conjuncts.",
+      "definitions": "Column stochasticity requires nonnegative entries and a sum of one down each column.",
+      "dependencies": "Mathlib provides the column-stochastic matrix predicate and the characterization in terms of entries and column sums.",
+      "hypotheses": "The witness matrix uses the finite index set of the strictly positive weight vector for both rows and columns.",
+      "nonvacuity": "The identity is column stochastic in every dimension, so the class specified by these constraints is inhabited.",
+      "quantifiers": "The same existentially chosen square real matrix must satisfy the conditions on every entry and every column.",
+      "scope_and_credit": "The Outlook concerns Gibbs-stochastic matrices. The manuscript makes the orientation of the matrix class explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality on empty vectors holds automatically. In dimension one the matrix with entry one fixes every scalar input.",
+      "clause": "gibbs-preservation",
+      "conclusion": "The matrix fixes the entire prescribed Gibbs weight vector and therefore its normalized Gibbs state in positive dimension.",
+      "definitions": "Matrix multiplication by the input column is represented by matrix-vector multiplication. Equality compares every output component with the input.",
+      "dependencies": "The target uses Mathlib matrix-vector multiplication and equality of real-valued functions on the common finite index type.",
+      "hypotheses": "The fixed vector is the strictly positive vector quantified before the existential. Rescaling it by a positive constant preserves the condition.",
+      "nonvacuity": "The identity fixes each admissible vector and is column stochastic, so the class defined by both conditions is inhabited.",
+      "quantifiers": "The preservation equality is imposed for each admissible input vector on the same witness as the column and spectral conditions.",
+      "scope_and_credit": "Preserving the prescribed Gibbs state is the second part of the Gibbs-stochastic condition used for the Outlook matrix question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matrix has characteristic polynomial one and an empty root multiset. The dimension-one witness has a linear characteristic polynomial.",
+      "clause": "simple-complex-spectrum",
+      "conclusion": "The root multiset has no duplicates, which is equivalent to every complex eigenvalue having algebraic multiplicity one.",
+      "definitions": "The entrywise algebra map complexifies the matrix. Its monic characteristic polynomial splits over the complex numbers, with roots counted with multiplicity.",
+      "dependencies": "Mathlib supplies complexification, characteristic polynomials, polynomial roots with multiplicity and the multiset no-duplicates predicate.",
+      "hypotheses": "The spectral predicate is required together with column stochasticity and fixation of the strictly positive weight vector.",
+      "nonvacuity": "In dimension one a witness has one simple eigenvalue, so the predicate applies to a nonempty spectrum.",
+      "quantifiers": "The spectral condition covers all complex roots of the characteristic polynomial of the chosen matrix witness.",
+      "scope_and_credit": "Footnote two of the Introduction defines simple eigenvalues by algebraic multiplicity one. The Outlook uses that same spectral condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is a single empty matrix. The next dimension has the matrix with entry one as its witness.",
+      "clause": "empty-dimension",
+      "conclusion": "The empty matrix fixes the empty vector and its characteristic polynomial has a root multiset with no entries.",
+      "definitions": "The zero-dimensional matrix and vector have empty index sets, and the empty determinant convention gives characteristic polynomial one.",
+      "dependencies": "The empty finite index type, square matrix and characteristic polynomial use the usual Mathlib definitions.",
+      "hypotheses": "In dimension zero the positivity assumption and the column conditions each quantify over an empty set of indices.",
+      "nonvacuity": "The empty vector and matrix each exist uniquely, and the zero-dimensional claim has a witness with a vacuous positivity premise.",
+      "quantifiers": "The universal dimension quantifier over the natural numbers includes zero and requires the existential conclusion in that case.",
+      "scope_and_credit": "The paper concerns Gibbs states in positive dimension. The manuscript expressly adopts the empty-matrix convention at dimension zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1fdfa1e46245c71015432f9f9d3602608582be142b415429d3fc8cc37b17ba0",
+  "repository": "lean4human/L4H-20261209-235308-99C9-VomEndeGibbsStochasticSimpleSpectrum",
+  "reviewer_operation": "site-review-36CsCJRYT0pAyeX158c2jraWpqk6QK-egBjEVTXrhjY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first footnote of the Outlook explicitly requests a construction that works for every Gibbs state. The frozen manuscript and the Lean target require strict positivity, column stochasticity, preservation of the prescribed vector and algebraic simplicity over the complex numbers. Positive normalization gives the same stationarity equation in positive dimension. The manuscript expressly includes the empty index set, for which the usual convention gives a witness. The density discussion uses the second lemma and the other Outlook questions have their own source coordinates.",
+  "source_digest": "9176f37df6ea53ed4bf5e98124e0c0f46118d9ca268fde4e924d4bcbf2ce9c0b",
+  "target_id": "proposition"
+}

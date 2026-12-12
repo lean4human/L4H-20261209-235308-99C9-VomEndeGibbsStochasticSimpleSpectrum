@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index set is finite, with $n\\in\\mathbb{N}$ and $d_i>0$ for every index $i$. The entries of $d$ need not sum to one.",
+      "id": "positive-weights",
+      "lean_fragment": "∀ (n : ℕ) (d : Fin n → ℝ), (∀ i, 0 < d i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_{ij}\\ge 0,\\qquad \\sum_{i=1}^n P_{ij}=1\\quad(1\\le j\\le n)",
+      "id": "column-stochasticity",
+      "lean_fragment": "∃ P : Matrix (Fin n) (Fin n) ℝ,\n      (P ∈ Matrix.colStochastic ℝ (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1}^n P_{ij}=1\\quad(1\\le j\\le n),\\qquad Pd=d,",
+      "id": "gibbs-preservation",
+      "lean_fragment": "(P ∈ Matrix.colStochastic ℝ (Fin n) ∧ Matrix.mulVec P d = d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and require that the characteristic polynomial $\\det(zI_n-P)$ over $\\mathbb{C}$ have no repeated roots. Equivalently, each complex eigenvalue of $P$ has algebraic multiplicity one.",
+      "id": "simple-complex-spectrum",
+      "lean_fragment": "((P.map (algebraMap ℝ ℂ)).charpoly.roots).Nodup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty dimension $n=0$ is included with the usual empty-matrix convention.",
+      "id": "empty-dimension",
+      "lean_fragment": "∀ (n : ℕ) (d : Fin n → ℝ), (∀ i, 0 < d i) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-955f3f66b37b26e6306393aefb9eb1c60efc4d04",
+  "reading": {
+    "en": {
+      "contribution": "The proposition expresses the construction as existence for every strictly positive finite vector of real weights. The witness has nonnegative entries and unit column sums, fixes the prescribed vector, and has a complex characteristic polynomial with no repeated roots.",
+      "credit": "Frederik vom Ende posed the construction question in the first footnote of the Outlook of Almost All Quantum Channels Are Diagonalizable. Trureturing later supplied a Lean proof covering every strictly positive Gibbs weight vector.",
+      "motivation": "The Outlook asks for a way to construct a Gibbs-stochastic matrix with simple spectrum for every Gibbs state. The second lemma shows why one such matrix suffices to obtain density within each convex matrix class with fixed Gibbs weights.",
+      "statement": "For every natural number $n$ and every strictly positive real vector $d=(d_i)_{i=1}^n$, prove that there exists a real $n\\times n$ Gibbs-stochastic matrix $P$ with only simple eigenvalues. More explicitly, require\n$$\nP_{ij}\\ge 0,\\qquad \\sum_{i=1}^n P_{ij}=1\\quad(1\\le j\\le n),\\qquad Pd=d,\n$$\nand require that the characteristic polynomial $\\det(zI_n-P)$ over $\\mathbb{C}$ have no repeated roots. Equivalently, each complex eigenvalue of $P$ has algebraic multiplicity one.",
+      "title": "Vom Ende’s question on simple-spectrum Gibbs-stochastic matrices for every positive Gibbs vector"
+    },
+    "zh": {
+      "contribution": "形式命题将构造问题表述为对任意有限的严格正实权重向量，存在一个各项非负、各列之和为一且保持该向量的实方阵，其复特征多项式没有重根。",
+      "credit": "Frederik vom Ende 在《几乎所有量子信道都可对角化》的展望首条脚注提出这一构造问题。Trureturing 随后给出了适用于每个严格正 Gibbs 权重向量的 Lean 存在性证明。",
+      "motivation": "论文展望询问如何对每个 Gibbs 态构造单谱的 Gibbs 随机矩阵。论文第二个引理说明，在固定 Gibbs 权重的凸矩阵类中，一个单谱见证即可推出单谱元素在该类中稠密。",
+      "statement": "对每个自然数 $n$ 及每个严格正的实向量 $d=(d_i)_{i=1}^n$，证明存在一个所有特征值均为单特征值的实 $n\\times n$ Gibbs 随机矩阵 $P$。具体要求\n$$\nP_{ij}\\ge 0,\\qquad \\sum_{i=1}^n P_{ij}=1\\quad(1\\le j\\le n),\\qquad Pd=d,\n$$\n且在 $\\mathbb{C}$ 上的特征多项式 $\\det(zI_n-P)$ 没有重根。等价地，$P$ 的每个复特征值的代数重数均为一。",
+      "title": "vom Ende 关于任意严格正 Gibbs 向量的单谱 Gibbs 随机矩阵构造问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235308-99C9-VomEndeGibbsStochasticSimpleSpectrum",
+  "review_scope": {
+    "boundary_cases": "The empty matrix has characteristic polynomial one. The singleton dimension forces the matrix with entry one. Equal positive weights are permitted.",
+    "correspondence": {
+      "conclusion": "Every such weight vector admits a real square matrix satisfying both Gibbs-stochastic conditions whose complex characteristic polynomial has no repeated roots.",
+      "correspondence": "The finite index type represents the row, column and weight indices. The Lean conjunction imposes column stochasticity, fixation of the given vector and a complex root multiset with no duplicates.",
+      "definitions": "The real matrix has nonnegative entries, each column sums to one, and matrix-vector multiplication fixes the prescribed weights. A simple eigenvalue has algebraic multiplicity one.",
+      "hypotheses": "The dimension is finite and every component of the weight vector is strictly positive. In positive dimension normalization preserves the fixed-point equation.",
+      "reviewer": "site-review-36CsCJRYT0pAyeX158c2jraWpqk6QK-egBjEVTXrhjY",
+      "scope": "The proposition covers the classical matrix witness requested in the first footnote. The second lemma relates this witness to density in each fixed-weight class. The Outlook also poses independent channel and dynamics questions.",
+      "source_statement": "The second paragraph of the Outlook and its first footnote ask for a general construction of a simple-spectrum Gibbs-stochastic matrix valid for every Gibbs state."
+    },
+    "dependencies": "The frozen target imports Mathlib for column stochasticity, matrix-vector multiplication, complexification, characteristic polynomials and multiset roots.",
+    "domains": "The dimension is a natural number, the vector and matrix entries are real, and the eigenvalue multiplicities are counted over the complex field.",
+    "nonvacuity": "The vector of ones satisfies the positivity premise in each positive dimension. The empty instance has a unique vector and matrix.",
+    "preparer": "site-publication-955f3f66b37b26e6306393aefb9eb1c60efc4d04",
+    "reviewer": "site-review-36CsCJRYT0pAyeX158c2jraWpqk6QK-egBjEVTXrhjY",
+    "source_sha256": "9176f37df6ea53ed4bf5e98124e0c0f46118d9ca268fde4e924d4bcbf2ce9c0b",
+    "target_digest": "032dabbc4952077661905b0b8eccf3428722dc23ac91106ec655ec8b54d9d9ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik vom Ende"
+    ],
+    "locator": "§5, Outlook, p. 11 (PDF p. 11), second paragraph and footnote 1, ending “We leave a general construction that is valid for all Gibbs states as an open problem.”",
+    "path": "README.md",
+    "prior_credit": "Frederik vom Ende explicitly left the general construction open in arXiv:2403.19643v3, §5, footnote 1. TrureTuring subsequently provides a complete Lean proof of the positive-vector matrix existence claim in D5.S3.Quantum.Matrix.GibbsStochasticSimpleSpectrum.result at fixed revision b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "955f3f66b37b26e6306393aefb9eb1c60efc4d04",
+    "sha256": "9176f37df6ea53ed4bf5e98124e0c0f46118d9ca268fde4e924d4bcbf2ce9c0b"
+  },
+  "source_digest": "9176f37df6ea53ed4bf5e98124e0c0f46118d9ca268fde4e924d4bcbf2ce9c0b",
+  "sources": {
+    "README.md": {
+      "sha256": "9176f37df6ea53ed4bf5e98124e0c0f46118d9ca268fde4e924d4bcbf2ce9c0b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Every strictly positive Gibbs weight vector admits a Gibbs-stochastic matrix\nwhose complex characteristic polynomial has no repeated root. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (d : Fin n → ℝ), (∀ i, 0 < d i) →\n    ∃ P : Matrix (Fin n) (Fin n) ℝ,\n      (P ∈ Matrix.colStochastic ℝ (Fin n) ∧ Matrix.mulVec P d = d) ∧\n        ((P.map (algebraMap ℝ ℂ)).charpoly.roots).Nodup\n",
+    "state": "preparing",
+    "target_digest": "032dabbc4952077661905b0b8eccf3428722dc23ac91106ec655ec8b54d9d9ba"
+  },
+  "target_id": "proposition"
+}
